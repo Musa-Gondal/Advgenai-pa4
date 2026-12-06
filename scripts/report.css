@@ -1,0 +1,6 @@
+body { font-family: "DejaVu Serif", serif; font-size: 10pt; line-height: 1.35; max-width: none; margin: 0; padding: 0; }
+header { display: none; }
+h2 { font-size: 13pt; margin: 14px 0 6px; } h1 { font-size: 16pt; }
+table { border-collapse: collapse; font-size: 8.5pt; margin: 6px 0; }
+td, th { border: 1px solid #999; padding: 2px 5px; vertical-align: top; }
+code { font-size: 8.5pt; } p { margin: 5px 0; } hr { display: none; }
