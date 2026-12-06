@@ -1,0 +1,34 @@
+{
+  "by_config": {
+    "team": {
+      "tasks": 10,
+      "attempts": 30,
+      "pass@1": 0.8666666666666667,
+      "pass@1_ci95": [
+        0.7333333333333334,
+        1.0
+      ],
+      "tokens_per_attempt": 301131,
+      "tokens_per_solved": 347459,
+      "per_task": {
+        "deep_merge": "3/3",
+        "pages": "3/3",
+        "ratelimit": "3/3",
+        "resolver": "2/3",
+        "retry": "3/3",
+        "roman": "3/3",
+        "split": "2/3",
+        "table": "1/3",
+        "ttlcache": "3/3",
+        "units": "3/3"
+      },
+      "pass@3": 1.0,
+      "pass^3": 0.7,
+      "ends": {
+        "done": 26,
+        "out_of_budget": 3,
+        "out_of_rounds": 1
+      }
+    }
+  }
+}
