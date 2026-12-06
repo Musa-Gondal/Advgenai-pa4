@@ -51,7 +51,10 @@ image = (
     .apt_install("procps")
     .pip_install("vllm==0.33.0")                                    # same as the Kaggle notebook, same order
     .pip_install("openai==3.51.0", "mcp==1.30.0", "langgraph==1.2.22", "langchain-core==1.8.0", "pytest")
-    .env({"HF_HUB_ENABLE_HF_TRANSFER": "0", "VLLM_LOGGING_LEVEL": "INFO"})
+    .env({"HF_HUB_ENABLE_HF_TRANSFER": "0", "VLLM_LOGGING_LEVEL": "INFO",
+          # The slim image has no nvcc; on Ampere+ vLLM would JIT-compile FlashInfer's sampling kernel and fail.
+          # This only swaps the GPU kernel that draws the sample (Kaggle's T4s never use FlashInfer either).
+          "VLLM_USE_FLASHINFER_SAMPLER": "0"})
     .add_local_dir(REPO_LOCAL, REPO, ignore=[".git", ".git/**", ".venv", ".venv/**", "runs", "runs/**", "pa4_out",
                                              "pa4_out/**", "modal_out", "modal_out/**", "artifacts/transcripts",
                                              "artifacts/transcripts/**", "**/__pycache__", "*.zip", "*.pdf"])
@@ -120,8 +123,11 @@ def run(experiments: list[str], tasks: list[str] | None = None, repeats: int = 3
     OUT = Path(OUT_ROOT) / out
     OUT.mkdir(parents=True, exist_ok=True)
     n_gpus = int(subprocess.run(["nvidia-smi", "-L"], capture_output=True, text=True).stdout.count("GPU "))
-    proc = _start_vllm(model, max(1, n_gpus), OUT / "vllm.log")
-    hf_vol.commit()
+    try:
+        proc = _start_vllm(model, max(1, n_gpus), OUT / "vllm.log")
+    finally:
+        hf_vol.commit()   # keep the downloaded weights even if start-up fails
+        out_vol.commit()  # and the vLLM log
     llm_fn = openai_llm_fn(model=model)
     probe = llm_fn([{"role": "user", "content": "Reply with the single word: ready"}], [])
     print("model says:", probe["content"], probe["usage"], flush=True)
