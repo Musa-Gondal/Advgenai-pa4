@@ -40,6 +40,8 @@ for row in csv.DictReader(open(ROOT / "artifacts" / "mast_audit.csv", encoding="
                 out.append(f"  call {i} {who} FORCED REPORT: {rep['content'][:400]!r}")
             elif c["input"]["role"] == "tool" and inp.startswith(("passed:",)):
                 out.append(f"  call {i} {who} test result: {inp.splitlines()[0]}")
+            elif c["input"]["role"] == "tool" and inp.startswith("OK"):
+                out.append(f"  call {i} {who} <- previous edit SUCCEEDED: {inp[:80]!r}")
             elif c["input"]["role"] == "tool" and inp.startswith(("ERROR", "PENDING")):
                 out.append(f"  call {i} {who} tool said: {inp[:120]!r}")
             elif c["input"]["role"] == "user" and inp.startswith("You have not finished"):
