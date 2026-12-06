@@ -1,6 +1,7 @@
 # PA4 report: From Agent to Agent Team
 
-Roll number: ________
+Roll number: 27100456  
+Name: Muhammad Hassan Musa Gondal
 
 All numbers come from `artifacts/summary.json` and `artifacts/results.jsonl` (195 attempts, 0 crashed jobs) and can be
 re-printed with `python scripts/report_tables.py`. Main grid: 10 dev tasks × 3 tries per configuration; fault grid:
